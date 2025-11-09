@@ -1,0 +1,37 @@
+
+function reverseWords(sentence) {
+  return sentence.split(" ").reverse().join(" ");
+}
+
+
+function removeDuplicates(arr) {
+  // Use Set to automatically remove duplicates
+  return [...new Set(arr)];
+}
+
+
+function countVowels(str) {
+  const vowels = "aeiouAEIOU";
+  let count = 0;
+  for (let char of str) {
+    if (vowels.includes(char)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+
+
+let sentence = "JavaScript is fun to learn";
+let array = [1, 2, 3, 2, 4, 1, 5, 3];
+let text = "Hello JavaScript World";
+
+console.log("1️⃣ Original Sentence:", sentence);
+console.log("➡️ Reversed Words:", reverseWords(sentence));
+
+console.log("\n2️⃣ Original Array:", array);
+console.log("➡️ Array without Duplicates:", removeDuplicates(array));
+
+console.log("\n3️⃣ Text:", text);
+console.log("➡️ Number of Vowels:", countVowels(text));

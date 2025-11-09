@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Regex Form Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f7f9fc;
+      display: flex;
+      justify-content: center;
+      margin-top: 50px;
+    }
+
+    .form-container {
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      width: 400px;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1em;
+    }
+
+    .error {
+      color: red;
+      font-size: 0.9em;
+      margin-top: 4px;
+    }
+
+    .success {
+      color: green;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #007bff;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1em;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="form-container">
+    <h2>🧾 Registration Form</h2>
+
+    <form id="userForm">
+      <div class="form-group">
+        <label for="name">Full Name:</label>
+        <input type="text" id="name" placeholder="Enter your name">
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email:</label>
+        <input type="text" id="email" placeholder="Enter your email">
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Phone Number:</label>
+        <input type="text" id="phone" placeholder="Enter phone number">
+        <div class="error" id="phoneError"></div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password:</label>
+        <input type="password" id="password" placeholder="Enter password">
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <button type="submit">Submit</button>
+      <div class="success" id="successMsg"></div>
+    </form>
+  </div>
+
+  <script>
+    
+    const form = document.getElementById('userForm');
+    const nameInput = document.getElementById('name');
+    const emailInput = document.getElementById('email');
+    const phoneInput = document.getElementById('phone');
+    const passwordInput = document.getElementById('password');
+
+    
+    const nameError = document.getElementById('nameError');
+    const emailError = document.getElementById('emailError');
+    const phoneError = document.getElementById('phoneError');
+    const passwordError = document.getElementById('passwordError');
+    const successMsg = document.getElementById('successMsg');
+
+    
+    const nameRegex = /^[A-Za-z]{2,}(\s[A-Za-z]{2,})+$/;
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$/i; 
+    const phoneRegex = /^\(?\d{3}\)?[- ]?\d{3}[- ]?\d{4}$/; 
+     const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*]).{6,}$/;
+
+    
+    phoneInput.addEventListener('input', (e) => {
+      let cleaned = e.target.value.replace(/\D/g, ''); 
+      
+      let formatted = cleaned.replace(/(\d{3})(\d{3})(\d{0,4})/, (match, g1, g2, g3) => {
+        return `(${g1}) ${g2}${g3 ? '-' + g3 : ''}`;
+      });
+      e.target.value = formatted;
+    });
+
+    
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      let valid = true;
+      successMsg.textContent = "";
+      nameError.textContent = "";
+      emailError.textContent = "";
+      phoneError.textContent = "";
+      passwordError.textContent = "";
+
+      
+      if (!nameRegex.test(nameInput.value.trim())) {
+        nameError.textContent = "Enter your full name (first and last).";
+        valid = false;
+      }
+
+      
+      if (!emailRegex.test(emailInput.value.trim())) {
+        emailError.textContent = "Invalid email format.";
+        valid = false;
+      }
+
+      
+      if (!phoneRegex.test(phoneInput.value.trim())) {
+        phoneError.textContent = "Phone must be 10 digits (e.g., 123-456-7890).";
+        valid = false;
+      }
+
+      
+      if (!passwordRegex.test(passwordInput.value.trim())) {
+        passwordError.textContent = "Min 6 chars, 1 uppercase, 1 number, 1 special symbol.";
+        valid = false;
+      }
+
+      if (valid) {
+        successMsg.textContent = "✅ Form submitted successfully!";
+        form.reset();
+      }
+    });
+  </script>
+
+</body>
+</html>

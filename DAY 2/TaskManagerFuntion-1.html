@@ -1,0 +1,54 @@
+
+var taskList = []; 
+
+
+const addTask = function(task, callback) {
+
+  let message = `Adding task: "${task}"`;
+  console.log(message);
+
+  taskList.push(task); 
+
+  
+  if (callback) callback();
+};
+
+
+const showTasks = () => {
+  console.log("\n📋 Current Tasks:");
+  if (taskList.length === 0) {
+    console.log("No tasks available.");
+  } else {
+    taskList.forEach((task, index) => console.log(`${index + 1}. ${task}`));
+  }
+};
+
+
+const addMultipleTasks = (...tasks) => {
+  console.log("\n➕ Adding multiple tasks...");
+  tasks.forEach(task => {
+    taskList.push(task);
+  });
+  console.log(`${tasks.length} tasks added successfully!`);
+  showTasks(); // show all tasks after adding
+};
+
+
+let outerVar = "I'm outside the function";
+
+function checkScope() {
+  let innerVar = "I'm inside the function";
+  console.log("\n🧭 Variable Scope Demo:");
+  console.log("Outer variable:", outerVar); // Accessible
+  console.log("Inner variable:", innerVar); // Accessible inside
+}
+
+console.log(innerVar); 
+
+
+addTask("Learn JavaScript", showTasks);
+addTask("Practice Callbacks", showTasks);
+addMultipleTasks("Review Functions", "Learn Arrow Functions", "Work on Scopes");
+checkScope();
+
+console.log("\nGlobal taskList accessible outside functions:", taskList);

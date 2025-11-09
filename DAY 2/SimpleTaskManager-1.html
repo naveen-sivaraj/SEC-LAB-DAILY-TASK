@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simple Task Manager</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet" />
+  <style>
+    body {
+      background: #eef2f7;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    h1 {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: #343a40;
+      text-align: center;
+    }
+    .task-inputs {
+      max-width: 600px;
+      width: 100%;
+      background: #fff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+    .task-list {
+      max-width: 600px;
+      width: 100%;
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+      padding: 1rem;
+    }
+    .task-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid #e9ecef;
+      transition: background 0.3s ease;
+    }
+    .task-item:last-child {
+      border-bottom: none;
+    }
+    .task-item:hover {
+      background: #f8f9fa;
+    }
+    .task-title {
+      font-size: 1.1rem;
+      margin: 0;
+      user-select: none;
+      cursor: pointer;
+      flex: 1;
+    }
+    .task-title.completed {
+      text-decoration: line-through;
+      color: #6c757d;
+      font-style: italic;
+    }
+    .task-desc {
+      font-size: 0.9rem;
+      color: #6c757d;
+      margin: 0 1rem 0 0;
+      max-width: 200px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      user-select: none;
+    }
+    .btn-icon {
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      font-size: 1.3rem;
+      color: #6c757d;
+      padding: 0 0.4rem;
+      transition: color 0.2s ease;
+    }
+    .btn-icon:hover {
+      color: #0d6efd;
+    }
+    .btn-delete:hover {
+      color: #dc3545;
+    }
+    @media (max-width: 480px) {
+      .task-desc {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Simple Task Manager</h1>
+
+  <form class="task-inputs" id="taskForm">
+    <div class="mb-3">
+      <label for="taskTitle" class="form-label fw-semibold">Task Title <span class="text-danger">*</span></label>
+      <input
+        type="text"
+        class="form-control"
+        id="taskTitle"
+        placeholder="Enter your task"
+        required
+      />
+    </div>
+    <div class="mb-3">
+      <label for="taskDesc" class="form-label fw-semibold">Description (Optional)</label>
+      <input
+        type="text"
+        class="form-control"
+        id="taskDesc"
+        placeholder="Add a description"
+      />
+    </div>
+    <button type="submit" class="btn btn-primary w-100">Add Task</button>
+  </form>
+
+  <div class="task-list" id="taskList">
+    <!-- Tasks will be appended here -->
+  </div>
+
+  <script>
+    const taskForm = document.getElementById('taskForm');
+    const taskList = document.getElementById('taskList');
+    const taskTitleInput = document.getElementById('taskTitle');
+    const taskDescInput = document.getElementById('taskDesc');
+
+    let tasks = [];
+
+    function renderTasks() {
+      taskList.innerHTML = '';
+      if (tasks.length === 0) {
+        taskList.innerHTML = `<p class="text-center text-muted my-4">No tasks added yet.</p>`;
+        return;
+      }
+      tasks.forEach((task, idx) => {
+        const taskEl = document.createElement('div');
+        taskEl.classList.add('task-item');
+        taskEl.innerHTML = `
+          <p class="task-title ${task.completed ? 'completed' : ''}" title="${task.description || ''}">
+            ${task.title}
+          </p>
+          <p class="task-desc" title="${task.description || ''}">${task.description || ''}</p>
+          <div>
+            <button title="Toggle Complete" class="btn-icon btn-complete" aria-label="Toggle complete">
+              ${
+                task.completed
+                  ? `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#198754" class="bi bi-check-circle-fill" viewBox="0 0 16 16"><path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM6.97 11.03a.75.75 0 0 0 1.07 0L11 8.06l-1.07-1.07L7.5 9.44 6.53 8.47 5.5 9.5l1.47 1.53z"/></svg>`
+                  : `<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#6c757d" class="bi bi-circle" viewBox="0 0 16 16"><circle cx="8" cy="8" r="7"/></svg>`
+              }
+            </button>
+            <button title="Delete Task" class="btn-icon btn-delete" aria-label="Delete task">
+              <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="#dc3545" class="bi bi-trash-fill" viewBox="0 0 16 16"><path d="M2.5 1a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1H2.5V1zm11 2v11a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V3h11z"/></svg>
+            </button>
+          </div>
+        `;
+        taskList.appendChild(taskEl);
+
+        const toggleBtn = taskEl.querySelector('.btn-complete');
+        toggleBtn.addEventListener('click', () => {
+          tasks[idx].completed = !tasks[idx].completed;
+          renderTasks();
+        });
+
+        const deleteBtn = taskEl.querySelector('.btn-delete');
+        deleteBtn.addEventListener('click', () => {
+          if (confirm(`Delete task: "${tasks[idx].title}"?`)) {
+            tasks.splice(idx, 1);
+            renderTasks();
+          }
+        });
+      });
+    }
+
+    taskForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const title = taskTitleInput.value.trim();
+      const description = taskDescInput.value.trim();
+
+      if (!title) return;
+
+      tasks.push({ title, description, completed: false });
+      renderTasks();
+      taskForm.reset();
+      taskTitleInput.focus();
+    });
+
+    renderTasks();
+  </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+
+
+const readline = require("readline-sync"); // For user input in Node.js
+
+let choice; 
+
+do {
+  console.log("\n===== Simple Calculator Menu =====");
+  console.log("1. Add");
+  console.log("2. Subtract");
+  console.log("3. Multiply");
+  console.log("4. Divide");
+  console.log("5. Exit");
+
+  choice = parseInt(readline.question("Enter your choice (1-5): "));
+
+  if (choice === 5) {
+    console.log("Exiting calculator... Goodbye!");
+    break;
+  }
+
+
+  if (choice < 1 || choice > 5 || isNaN(choice)) {
+    console.log("❌ Invalid choice! Please select a valid option.");
+    continue;
+  }
+
+  
+  let num1 = parseFloat(readline.question("Enter first number: "));
+  let num2 = parseFloat(readline.question("Enter second number: "));
+
+  if (isNaN(num1) || isNaN(num2)) {
+    console.log("❌ Invalid input! Please enter valid numbers.");
+    continue;
+  }
+
+  let result;
+
+
+  switch (choice) {
+    case 1:
+      result = num1 + num2;
+      console.log(`✅ Result: ${num1} + ${num2} = ${result}`);
+      break;
+    case 2:
+      result = num1 - num2;
+      console.log(`✅ Result: ${num1} - ${num2} = ${result}`);
+      break;
+    case 3:
+      result = num1 * num2;
+      console.log(`✅ Result: ${num1} * ${num2} = ${result}`);
+      break;
+    case 4:
+      if (num2 === 0) {
+        console.log("❌ Cannot divide by zero!");
+        continue;
+      }
+      result = num1 / num2;
+      console.log(`✅ Result: ${num1} / ${num2} = ${result}`);
+      break;
+    default:
+      console.log("❌ Invalid option! Please try again.");
+  }
+
+} while (true);

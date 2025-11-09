@@ -1,0 +1,72 @@
+
+import { isValidEmail } from "./utils.js";
+
+export class User {
+  
+  #name;
+  #email;
+
+  constructor(name, email) {
+    this.#name = name;
+    this.#email = email;
+  }
+
+  
+  get name() {
+    return this.#name;
+  }
+
+  set name(newName) {
+    if (newName.trim() === "") throw new Error("❌ Name cannot be empty");
+    this.#name = newName;
+  }
+
+  get email() {
+    return this.#email;
+  }
+
+  set email(newEmail) {
+    if (!User.validateEmail(newEmail)) throw new Error("❌ Invalid email format");
+    this.#email = newEmail;
+  }
+
+  
+  static validateEmail(email) {
+    return isValidEmail(email);
+  }
+}
+
+
+User.prototype.logActivity = function (activity) {
+  console.log(`🧍‍♂️ User: ${this.#name} performed activity: ${activity}`);
+};
+
+export function isValidEmail(email) {
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  return emailPattern.test(email);
+}
+
+import { User } from "./user.js";
+
+try {
+  
+  const user1 = new User("Alice Johnson", "alice@example.com");
+  const user2 = new User("Bob Smith", "bob@example");
+
+  
+  console.log(`✅ Is ${user1.email} valid?`, User.validateEmail(user1.email));
+  console.log(`✅ Is ${user2.email} valid?`, User.validateEmail(user2.email));
+
+  
+  console.log("\n👤 User Info:");
+  console.log(`Name: ${user1.name}, Email: ${user1.email}`);
+
+  user1.name = "Alice Parker";
+  user1.email = "alice.parker@example.com";
+
+
+  user1.logActivity("Updated profile details");
+
+} catch (err) {
+  console.error(err.message);
+}

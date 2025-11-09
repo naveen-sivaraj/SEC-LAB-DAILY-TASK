@@ -1,0 +1,48 @@
+
+let products = [
+  { id: 1, name: "Laptop", price: 60000, quantity: 2 },
+  { id: 2, name: "Mouse", price: 1200, quantity: 0 },
+  { id: 3, name: "Keyboard", price: 2500, quantity: 5 },
+  { id: 4, name: "Monitor", price: 15000, quantity: 3 },
+  { id: 5, name: "USB Cable", price: 500, quantity: 10 },
+];
+
+console.log("🧾 Original Product List:", products);
+
+let availableProducts = products.filter(p => p.quantity > 0);
+console.log("\n✅ Available Products:", availableProducts);
+
+
+let totalValue = availableProducts.reduce((total, item) => total + (item.price * item.quantity), 0);
+console.log(`\n💰 Total Cart Value: ₹${totalValue}`);
+
+
+console.log("\n🔍 Using slice() → Copy first 3 products:");
+let slicedProducts = products.slice(0, 3);
+console.log(slicedProducts);
+
+console.log("\n🗑️ Using splice() → Remove 1 product (at index 2):");
+let removed = products.splice(2, 1); 
+console.log("Removed Product:", removed);
+console.log("Updated Product List after splice():", products);
+
+
+let updatedProducts = [...products, { id: 6, name: "Webcam", price: 4000, quantity: 4 }];
+console.log("\n🆕 New Product List (after adding Webcam):", updatedProducts);
+
+
+const productExample = {
+  id: 10,
+  name: "Headphones",
+  price: 3000,
+  quantity: 2,
+  printDetails() {
+    console.log(`\n🎧 Product Details:\nID: ${this.id}\nName: ${this.name}\nPrice: ₹${this.price}\nQuantity: ${this.quantity}`);
+  }
+};
+
+productExample.printDetails();
+
+
+const { id, name, price, quantity } = productExample;
+console.log(`\n📦 Destructured Product Info → ID: ${id}, Name: ${name}, Price: ₹${price}, Quantity: ${quantity}`);

@@ -1,0 +1,26 @@
+
+
+var num1 = 20;  
+let num2 = 5;   
+const operatorList = ['+', '-', '*', '/', '%']; 
+
+console.log("Numbers are:", num1, "and", num2);
+
+var num1 = parseFloat(prompt("Enter first number:"));
+let num2 = parseFloat(prompt("Enter second number:"));
+
+
+let addition = num1 + num2;
+let subtraction = num1 - num2;
+let multiplication = num1 * num2;
+
+let division = (num2 !== 0) ? (num1 / num2) : "Cannot divide by zero!";
+let modulus = (num2 !== 0) ? (num1 % num2) : "Cannot find modulus (division by zero)!";
+
+console.log("========= Calculator Results =========");
+console.log(`Addition (${num1} + ${num2}) = ${addition}`);
+console.log(`Subtraction (${num1} - ${num2}) = ${subtraction}`);
+console.log(`Multiplication (${num1} * ${num2}) = ${multiplication}`);
+console.log(`Division (${num1} / ${num2}) = ${division}`);
+console.log(`Modulus (${num1} % ${num2}) = ${modulus}`);
+console.log("======================================");

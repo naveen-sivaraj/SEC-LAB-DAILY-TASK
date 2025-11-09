@@ -1,0 +1,17 @@
+[
+  {
+    "name": "Laptop",
+    "price": 75000,
+    "description": "High-performance laptop with 16GB RAM and 512GB SSD."
+  },
+  {
+    "name": "Smartphone",
+    "price": 35000,
+    "description": "Sleek smartphone with excellent camera and battery life."
+  },
+  {
+    "name": "Headphones",
+    "price": 4000,
+    "description": "Noise-cancelling over-ear headphones for immersive sound."
+  }
+]

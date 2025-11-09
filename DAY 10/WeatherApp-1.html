@@ -1,0 +1,71 @@
+
+function fetchWeather(city) {
+  return new Promise((resolve, reject) => {
+    const delay = Math.floor(Math.random() * 2000) + 1000; 
+
+    console.log(`Fetching weather for ${city}...`);
+
+    setTimeout(() => {
+      
+      const success = Math.random() > 0.3; 
+
+      if (success) {
+        const weatherData = {
+          city,
+          temperature: (Math.random() * 15 + 20).toFixed(1), // 20–35°C
+          condition: ["Sunny", "Cloudy", "Rainy", "Windy"][Math.floor(Math.random() * 4)],
+        };
+        resolve(weatherData);
+      } else {
+        reject(new Error(`Failed to fetch weather data for ${city}.`));
+      }
+    }, delay);
+  });
+}
+
+
+async function getWeather(city) {
+  try {
+    const data = await fetchWeather(city);
+    console.log(`✅ Weather for ${data.city}: ${data.temperature}°C, ${data.condition}`);
+  } catch (error) {
+    console.error(`❌ ${error.message}`);
+  }
+}
+
+
+async function fetchSequentially(cities) {
+  console.log("\n🌍 Fetching weather sequentially...");
+  for (const city of cities) {
+    await getWeather(city); 
+  }
+  console.log("✅ Sequential fetching completed!\n");
+}
+
+
+async function fetchInParallel(cities) {
+  console.log("\n🌎 Fetching weather in parallel...");
+  const promises = cities.map(fetchWeather); 
+
+  try {
+    const results = await Promise.all(promises);
+    results.forEach((data) => {
+      console.log(`✅ [${data.city}] ${data.temperature}°C, ${data.condition}`);
+    });
+  } catch (error) {
+    console.error(`❌ Parallel fetch error: ${error.message}`);
+  }
+
+  console.log("✅ Parallel fetching completed!\n");
+}
+
+
+(async function runDemo() {
+  const cities = ["Mumbai", "Delhi", "Chennai", "Bangalore", "Kolkata"];
+
+  
+  await fetchSequentially(cities);
+
+  
+  await fetchInParallel(cities);
+})();

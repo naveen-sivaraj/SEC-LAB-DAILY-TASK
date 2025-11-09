@@ -1,0 +1,56 @@
+
+class Book {
+  constructor(title, author, publishedYear) {
+    this.title = title;
+    this.author = author;
+
+    this.publishedYear = new Date(publishedYear, 0); 
+  }
+
+  
+  getSummary() {
+    return `📖 "${this.title}" by ${this.author}, published in ${this.publishedYear.getFullYear()}.`;
+  }
+}
+
+
+class EBook extends Book {
+  constructor(title, author, publishedYear, fileSize) {
+    
+    super(title, author, publishedYear);
+    this.fileSize = fileSize; 
+  }
+
+  
+  getSummary() {
+    
+    return `${super.getSummary()} 💾 File size: ${this.fileSize}MB.`;
+  }
+}
+
+
+const book1 = new Book("To Kill a Mockingbird", "Harper Lee", 1960);
+const book2 = new Book("1984", "George Orwell", 1949);
+
+const ebook1 = new EBook("The Silent Patient", "Alex Michaelides", 2019, 2.5);
+const ebook2 = new EBook("Atomic Habits", "James Clear", 2018, 3.2);
+
+
+console.log(book1.getSummary());
+console.log(book2.getSummary());
+console.log(ebook1.getSummary());
+console.log(ebook2.getSummary());
+
+console.log("\n📅 Published Date Objects:");
+console.log(book1.title, "→", book1.publishedYear.toDateString());
+console.log(ebook1.title, "→", ebook1.publishedYear.toDateString());
+
+
+console.log("\n🔍 Demonstrating super() call in EBook:");
+console.log("Without file size:", superSummaryPreview(book1));
+console.log("With overridden method (EBook):", ebook1.getSummary());
+
+
+function superSummaryPreview(book) {
+  return book.getSummary();
+}

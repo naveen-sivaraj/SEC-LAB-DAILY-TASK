@@ -1,0 +1,82 @@
+// --- Manage Active Users using Set and WeakMap --- //
+
+
+const activeUsers = new Set();
+
+const userMetadata = new WeakMap();
+
+
+function addUser(userObj) {
+  if (!userObj || !userObj.id) {
+    console.log("Invalid user object!");
+    return;
+  }
+
+  activeUsers.add(userObj.id);
+  userMetadata.set(userObj, { lastActive: new Date() });
+  console.log(`✅ User ${userObj.name} added. Active users:`, Array.from(activeUsers));
+}
+
+function removeUser(userObj) {
+  if (!userObj || !userObj.id) return;
+  activeUsers.delete(userObj.id);
+  userMetadata.delete(userObj);
+  console.log(`🗑️ User ${userObj.name} removed. Remaining active users:`, Array.from(activeUsers));
+}
+
+
+function updateActivity(userObj) {
+  if (!userMetadata.has(userObj)) {
+    console.log(`⚠️ User ${userObj.name} not tracked.`);
+    return;
+  }
+  userMetadata.set(userObj, { lastActive: new Date() });
+  console.log(`🔄 Updated ${userObj.name}'s activity:`, userMetadata.get(userObj));
+}
+
+
+function cleanupInactiveUsers(maxInactiveMinutes = 10) {
+  const now = new Date();
+  for (const userObj of userMetadata.keys()) {
+    const meta = userMetadata.get(userObj);
+    const diff = (now - meta.lastActive) / 60000; 
+    if (diff > maxInactiveMinutes) {
+      console.log(`⏳ Removing inactive user: ${userObj.name}`);
+      removeUser(userObj);
+    }
+  }
+}
+
+
+
+(function demo() {
+  console.log("🚀 Demo started\n");
+
+  
+  let user1 = { id: 101, name: "Alice" };
+  let user2 = { id: 102, name: "Bob" };
+  let user3 = { id: 103, name: "Charlie" };
+
+  
+  addUser(user1);
+  addUser(user2);
+  addUser(user3);
+
+  
+  updateActivity(user2);
+
+  
+  removeUser(user3);
+
+  
+  console.log("\n🧼 Simulating garbage collection...");
+  user1 = null; 
+
+  console.log("🧠 user1 reference removed. WeakMap will auto-clean its metadata when GC runs.");
+
+  
+  console.log("\n📊 Current active user IDs:", Array.from(activeUsers));
+  console.log("📦 WeakMap size not directly measurable (no .size property).");
+
+  console.log("\n✅ Demo complete.");
+})();

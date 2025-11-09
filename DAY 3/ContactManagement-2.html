@@ -1,0 +1,69 @@
+
+
+let contacts = [
+  {
+    name: "Alice Johnson",
+    phone: "9876543210",
+    email: "alice@example.com",
+    displayInfo: function() {
+      
+      const { name, phone, email } = this;
+      console.log(`\n👤 Contact Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`);
+    }
+  },
+  {
+    name: "Bob Smith",
+    phone: "9123456789",
+    email: "bob@example.com",
+    displayInfo: function() {
+      const { name, phone, email } = this;
+      console.log(`\n👤 Contact Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`);
+    }
+  }
+];
+
+
+console.log("Dot Notation →", contacts[0].name);
+console.log("Bracket Notation →", contacts[1]["email"]);
+
+
+console.log("\n📇 All Contacts:");
+contacts.forEach(contact => contact.displayInfo());
+
+
+function addContacts(...newContacts) {
+  contacts.push(...newContacts);
+  console.log(`\n✅ Added ${newContacts.length} new contacts.`);
+}
+
+addContacts(
+  { name: "Charlie Green", phone: "9988776655", email: "charlie@example.com", displayInfo() { const { name, phone, email } = this; console.log(`\n👤 Contact Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`); }},
+  { name: "Diana White", phone: "9112233445", email: "diana@example.com", displayInfo() { const { name, phone, email } = this; console.log(`\n👤 Contact Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`); }}
+);
+
+
+let moreContacts = [
+  { name: "Eve Black", phone: "9001122334", email: "eve@example.com", displayInfo() { const { name, phone, email } = this; console.log(`\n👤 Contact Info:\nName: ${name}\nPhone: ${phone}\nEmail: ${email}`); } }
+];
+
+let mergedContacts = [...contacts, ...moreContacts];
+console.log("\n📞 Merged Contact List:");
+mergedContacts.forEach(c => c.displayInfo());
+
+
+let borrowedContact = {
+  name: "Frank Thomas",
+  phone: "9090909090",
+  email: "frank@example.com"
+};
+
+console.log("\n📢 Using call(), apply(), and bind():");
+
+
+contacts[0].displayInfo.call(borrowedContact);
+
+
+contacts[0].displayInfo.apply(borrowedContact);
+
+let boundDisplay = contacts[0].displayInfo.bind(borrowedContact);
+boundDisplay(); 
